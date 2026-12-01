@@ -1,28 +1,48 @@
 #include <iostream>
 #include <vector>
+#include <string>
 #include "ai.h"
-// really simple showcase of said "ai" sorter
-std::vector<int> init(std::vector<int>& numbers)
+
+template<typename T>
+static std::vector<T> init(std::vector<T>& numbers)
 {
-	int n = 0;
-	std::cout << "Please enter the amount of numbers you want to sort: ";
-	std::cin >> n;
-	if (n <= 0)
+	std::string input;
+	std::cout << "Please enter the" << "\033[1m" << " INTEGERS " << "\033[0m" << "you want to sort(e.g. 1,2,5,9): ";
+	std::cin >> input;
+	while (true)
 	{
-		std::cout << "Invalid input. Exiting program..." << std::endl;
-		exit(1);
+		for (int i = 0; i < input.size(); ++i)
+		{
+			if (input[i] == ',')
+			{
+				++i;
+			}
+			else if (isdigit(input[i]))
+			{
+				std::string num = ""; // just a placeholder for the number
+
+				while (i < input.size() && isdigit(input[i])) 
+				{
+					num += input[i];
+					i++;
+				}
+				
+				numbers.push_back(std::stoi(num));
+			}
+			else if (input[i] != ',' || isdigit(input[i]))
+			{
+				std::cout << "Invalid input. Exiting Program..." << std::endl;
+				exit(1);
+			}
+		}
+		break;
 	}
-	for (int i = 0; i < n; ++i)
-	{
-		int num;
-		std::cout << "Enter number " << i + 1 << ": ";
-		std::cin >> num;
-		numbers.push_back(num);
-	}
+
 	return numbers;
 }
 
-int ask(std::vector<int>& numbers)
+template<typename T>
+static int ask(std::vector<T>& numbers)
 {
 	init(numbers);
 	std::cout << "Press enter to sort the numbers..." << std::endl;
@@ -56,4 +76,6 @@ int main()
 	std::cout << "Welcome to AI Sorter!" << std::endl;
 	std::vector<int> numbers;
 	ask(numbers);
+
+	return 0;
 }
