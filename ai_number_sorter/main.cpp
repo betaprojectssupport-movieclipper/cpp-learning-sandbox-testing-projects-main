@@ -2,7 +2,7 @@
 #include <vector>
 #include <string>
 #include "ai.h"
-
+// please note its using templace because i will add compatiability later on...
 template<typename T>
 static std::vector<T> init(std::vector<T>& numbers)
 {
