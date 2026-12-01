@@ -2,7 +2,8 @@
 #include <vector>
 
 // bubble sort algorithm
-std::vector<int> sort(std::vector<int>& numbers)
+template<typename T>
+std::vector<T> sort(std::vector<T>& numbers)
 {
 	for (int i = 0; i < numbers.size(); ++i)
 	{
