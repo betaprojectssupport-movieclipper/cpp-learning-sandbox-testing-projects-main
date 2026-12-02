@@ -1,21 +1,20 @@
 #pragma once
 #include <vector>
+#include <utility>
 
-// bubble sort algorithm
 template<typename T>
-std::vector<T> sort(std::vector<T>& numbers)
+void sort(std::vector<T>& numbers)
 {
-	for (int i = 0; i < numbers.size(); ++i)
-	{
-		for (int j = 0; j < numbers.size() - 1; ++j)
-		{
-			if (numbers[j] > numbers[j + 1])
-			{
-				int temp = numbers[j]; // cant be a ptr because idk, it breaks the code
-				numbers[j] = numbers[j + 1];
-				numbers[j + 1] = temp;
-			}
-		}
-	}
-	return numbers;
+    int n = numbers.size();
+
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int j = 0; j < n - i - 1; j++)
+        {
+            if (numbers[j] > numbers[j + 1])
+            {
+                std::swap(numbers[j], numbers[j + 1]);
+            }
+        }
+    }
 }
