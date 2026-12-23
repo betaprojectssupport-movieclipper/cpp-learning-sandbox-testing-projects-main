@@ -3,11 +3,10 @@
 #include <random>
 #include <stdlib.h>
 #include <conio.h>
-// i hope this works also fucking hell sorry whoever wants to decypher this
+// hope this works and sorry to whoever wants to decypher this
 std::string wordsFound; // i know its letters but words are shorter to write
 std::string wrongWords; // i know its letters but words are shorter to write
 int lives = 6;
-bool hasCheckedLives = false;
 
 const char* manStage[7] =
 {
@@ -77,7 +76,6 @@ static void checkWin(std::string answer)
     std::cout << choice << "\n";
 
     bool found = false;
-    bool looseLife = false;
 
 
     for (int i = 0; i < answer.length(); ++i)
@@ -93,8 +91,8 @@ static void checkWin(std::string answer)
     if (!found)
     {
         lives -= 1;
+        if (!wrongWords.empty()) { wrongWords += ", "; }
         wrongWords += choice;
-        wrongWords += ", ";
     }
 
     if(lives > 0 && wordsFound != answer) { std::cout << manStage[lives] << std::endl; }
