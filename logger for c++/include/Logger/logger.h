@@ -1,4 +1,4 @@
-#pragma once // Your second screenshot snippet goes at the very top!
+#pragma once 
 #include <iostream>
 
 namespace Log
